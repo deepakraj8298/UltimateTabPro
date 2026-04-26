@@ -1,0 +1,1102 @@
+/*
+Place your custom CSS here
+*/
+
+/* ===== Base Layout ===== */
+.widget-dynamic-tab {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* ===== Tab Position Variants ===== */
+
+/* Top (default) */
+.widget-dynamic-tab.tab-position-top {
+    flex-direction: column;
+}
+
+/* Bottom */
+.widget-dynamic-tab.tab-position-bottom {
+    flex-direction: column-reverse;
+}
+
+.widget-dynamic-tab.tab-position-bottom .tab-headers {
+    border-bottom: none;
+    border-top: 1px solid #ddd;
+}
+
+.widget-dynamic-tab.tab-position-bottom .tab-header {
+    border-bottom: none;
+    border-top: 3px solid transparent;
+}
+
+.widget-dynamic-tab.tab-position-bottom .tab-header.active {
+    border-top-color: #264AE5;
+}
+
+/* Left */
+.widget-dynamic-tab.tab-position-left {
+    flex-direction: row;
+}
+
+.widget-dynamic-tab.tab-position-left .tab-headers-wrapper {
+    flex-direction: column;
+    border-bottom: none;
+    border-right: 1px solid #ddd;
+    min-width: 150px;
+}
+
+.widget-dynamic-tab.tab-position-left .tab-header {
+    border-bottom: none;
+    border-right: 3px solid transparent;
+    text-align: left;
+    justify-content: flex-start;
+}
+
+.widget-dynamic-tab.tab-position-left .tab-header.active {
+    border-right-color: #264AE5;
+    border-bottom-color: transparent;
+}
+
+/* Right */
+.widget-dynamic-tab.tab-position-right {
+    flex-direction: row-reverse;
+}
+
+.widget-dynamic-tab.tab-position-right .tab-headers-wrapper {
+    flex-direction: column;
+    border-bottom: none;
+    border-left: 1px solid #ddd;
+    min-width: 150px;
+}
+
+.widget-dynamic-tab.tab-position-right .tab-header {
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    text-align: left;
+    justify-content: flex-start;
+}
+
+.widget-dynamic-tab.tab-position-right .tab-header.active {
+    border-left-color: #264AE5;
+    border-bottom-color: transparent;
+}
+
+/* ===== Tab Headers ===== */
+.tab-headers-wrapper {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+}
+
+.tab-headers {
+    display: flex;
+    flex-wrap: nowrap; /* Prevent wrapping */
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+}
+
+/* Scroll Mode: Scrollbar */
+.scroll-mode-scrollbar .tab-headers {
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+}
+.scroll-mode-scrollbar .tab-headers::-webkit-scrollbar {
+    display: block;
+    height: 4px;
+    width: 4px;
+}
+.scroll-mode-scrollbar .tab-headers::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+.scroll-mode-scrollbar .tab-headers::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+/* Scroll Mode: None & Buttons (Hide Scrollbar) */
+.scroll-mode-none .tab-headers,
+.scroll-mode-buttons .tab-headers {
+    scrollbar-width: none;
+}
+.scroll-mode-none .tab-headers::-webkit-scrollbar,
+.scroll-mode-buttons .tab-headers::-webkit-scrollbar {
+    display: none;
+}
+
+/* Scroll Buttons */
+.scroll-btn {
+    background: #fff;
+    border: none;
+    width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+    color: #888;
+    z-index: 5;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.scroll-btn:hover {
+    color: #264AE5;
+    background-color: #f0f0f0;
+}
+.scroll-btn.hidden {
+    visibility: hidden;
+    pointer-events: none;
+}
+.scroll-left { border-right: 1px solid #eee; }
+.scroll-right { border-left: 1px solid #eee; }
+
+/* Side Tab Adjustments */
+.tab-position-left .tab-headers-wrapper,
+.tab-position-right .tab-headers-wrapper {
+    flex-direction: column;
+    border-bottom: none;
+    flex: 0 0 auto;
+}
+
+.tab-position-left .tab-headers,
+.tab-position-right .tab-headers {
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.tab-position-left .scroll-btn,
+.tab-position-right .scroll-btn {
+    width: 100%;
+    height: 30px;
+    font-size: 20px;
+}
+.tab-position-left .scroll-left,
+.tab-position-right .scroll-left { border-right: none; border-bottom: 1px solid #eee; }
+.tab-position-left .scroll-right,
+.tab-position-right .scroll-right { border-left: none; border-top: 1px solid #eee; }
+
+.tab-header {
+    display: inline-flex;
+    align-items: center;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666;
+    transition: all 0.2s ease;
+    position: relative;
+    white-space: nowrap;
+}
+
+.tab-header:hover {
+    color: #264AE5;
+    background-color: #f0f8ff;
+}
+
+.tab-header.active {
+    color: #264AE5;
+    border-bottom-color: #264AE5;
+    font-weight: 600;
+    background-color: white;
+}
+
+.tab-header:focus {
+    outline: 2px solid #264AE5;
+    outline-offset: -2px;
+}
+
+.tab-header.changing {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.tab-header:disabled,
+.tab-header.disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    color: #999;
+    background-color: #f5f5f5;
+    border-bottom-color: transparent;
+    pointer-events: auto; /* Allow cursor to show not-allowed */
+}
+
+.tab-header.disabled:hover {
+    color: #999;
+    background-color: #f5f5f5;
+    border-bottom-color: transparent;
+}
+
+/* Disabled pills */
+.widget-dynamic-tab.tab-style-pills .tab-header.disabled {
+    background-color: #eee;
+    border-color: #ddd;
+    color: #aaa;
+}
+
+.widget-dynamic-tab.tab-style-pills .tab-header.disabled:hover {
+    background-color: #eee;
+    border-color: #ddd;
+}
+
+/* Disabled underline */
+.widget-dynamic-tab.tab-style-underline .tab-header.disabled:hover {
+    border-bottom-color: transparent;
+}
+
+/* ===== Tab Style: Pills ===== */
+.widget-dynamic-tab.tab-style-pills .tab-headers {
+    border-bottom: none;
+    gap: 6px;
+    padding: 6px;
+    background-color: transparent;
+}
+
+.widget-dynamic-tab.tab-style-pills .tab-header {
+    border: 1px solid #e0e0e0;
+    border-radius: 24px;
+    padding: 8px 20px;
+    background-color: #f5f5f5;
+}
+
+.widget-dynamic-tab.tab-style-pills .tab-header:hover:not(.active) {
+    background-color: #e8eef8;
+    border-color: #c0cfef;
+}
+
+.widget-dynamic-tab.tab-style-pills .tab-header.active {
+    background-color: #264AE5;
+    color: white;
+    border-color: #264AE5;
+    font-weight: 600;
+}
+
+/* Pills + Left/Right positions */
+.widget-dynamic-tab.tab-style-pills.tab-position-left .tab-headers,
+.widget-dynamic-tab.tab-style-pills.tab-position-right .tab-headers {
+    border-right: none;
+    border-left: none;
+}
+
+.widget-dynamic-tab.tab-style-pills.tab-position-left .tab-header,
+.widget-dynamic-tab.tab-style-pills.tab-position-right .tab-header {
+    border-right: 1px solid #e0e0e0;
+    border-left: 1px solid #e0e0e0;
+}
+
+.widget-dynamic-tab.tab-style-pills.tab-position-left .tab-header.active,
+.widget-dynamic-tab.tab-style-pills.tab-position-right .tab-header.active {
+    border-color: #264AE5;
+}
+
+/* Pills + Bottom position */
+.widget-dynamic-tab.tab-style-pills.tab-position-bottom .tab-headers {
+    border-top: none;
+}
+
+.widget-dynamic-tab.tab-style-pills.tab-position-bottom .tab-header {
+    border-top: 1px solid #e0e0e0;
+}
+
+/* ===== Tab Style: Underline ===== */
+.widget-dynamic-tab.tab-style-underline .tab-headers {
+    border-bottom: 2px solid #eee;
+    background-color: transparent;
+}
+
+.widget-dynamic-tab.tab-style-underline .tab-header {
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    background: none;
+    padding: 12px 20px;
+}
+
+.widget-dynamic-tab.tab-style-underline .tab-header:hover {
+    background: none;
+    color: #264AE5;
+    border-bottom-color: rgba(38, 74, 229, 0.3);
+}
+
+.widget-dynamic-tab.tab-style-underline .tab-header.active {
+    border-bottom-color: #264AE5;
+    background: none;
+    font-weight: 600;
+}
+
+/* Underline + Left position */
+.widget-dynamic-tab.tab-style-underline.tab-position-left .tab-headers {
+    border-bottom: none;
+    border-right: 2px solid #eee;
+}
+
+.widget-dynamic-tab.tab-style-underline.tab-position-left .tab-header {
+    border-bottom: none;
+    border-right: 3px solid transparent;
+    margin-bottom: 0;
+    margin-right: -2px;
+}
+
+.widget-dynamic-tab.tab-style-underline.tab-position-left .tab-header.active {
+    border-right-color: #264AE5;
+}
+
+/* Underline + Right position */
+.widget-dynamic-tab.tab-style-underline.tab-position-right .tab-headers {
+    border-bottom: none;
+    border-left: 2px solid #eee;
+}
+
+.widget-dynamic-tab.tab-style-underline.tab-position-right .tab-header {
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    margin-bottom: 0;
+    margin-left: -2px;
+}
+
+.widget-dynamic-tab.tab-style-underline.tab-position-right .tab-header.active {
+    border-left-color: #264AE5;
+}
+
+/* Underline + Bottom position */
+.widget-dynamic-tab.tab-style-underline.tab-position-bottom .tab-headers {
+    border-bottom: none;
+    border-top: 2px solid #eee;
+}
+
+.widget-dynamic-tab.tab-style-underline.tab-position-bottom .tab-header {
+    border-bottom: none;
+    border-top: 3px solid transparent;
+    margin-bottom: 0;
+    margin-top: -2px;
+}
+
+.widget-dynamic-tab.tab-style-underline.tab-position-bottom .tab-header.active {
+    border-top-color: #264AE5;
+}
+
+/* ===== Tab Icons ===== */
+.tab-icon {
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.tab-icon.pos-left {
+    margin-right: 8px;
+}
+
+.tab-icon.pos-right {
+    margin-left: 8px;
+}
+
+/* ===== Close Button ===== */
+.tab-close-btn {
+    margin-left: 8px;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0.4;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.tab-close-btn:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.tab-header.active .tab-close-btn:hover {
+    background-color: rgba(38, 74, 229, 0.15);
+}
+
+/* Pills close button adjustments */
+.widget-dynamic-tab.tab-style-pills .tab-header.active .tab-close-btn {
+    color: white;
+    opacity: 0.7;
+}
+
+.widget-dynamic-tab.tab-style-pills .tab-header.active .tab-close-btn:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== Loaded Indicator ===== */
+.tab-loaded-indicator {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    background-color: #28a745;
+    border-radius: 50%;
+}
+
+/* ===== Tab Content ===== */
+.tab-content-container {
+    position: relative;
+    flex: 1;
+    min-height: 200px;
+}
+
+.tab-panel {
+    width: 100%;
+    min-height: 200px;
+}
+
+.tab-content {
+    outline: none; /* Placeholder to avoid empty rule warning */
+}
+
+.tab-content.hidden {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content-empty {
+    padding: 40px;
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    border: 2px dashed #ddd;
+    border-radius: 4px;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+    padding: 40px;
+    text-align: center;
+    color: #666;
+    border: 2px dashed #ddd;
+    border-radius: 4px;
+}
+
+/* ===== Loading ===== */
+.tab-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #666;
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #264AE5;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 12px;
+}
+
+.tab-changing-indicator {
+    margin-left: 8px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.spinner-small {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #264AE5;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================
+   RESPONSIVE — Desktop-first: Desktop > Tablet > Mobile
+   ========================================================== */
+
+/* --- Desktop (> 1024px) — defaults above handle this --- */
+
+/* --- Tablet (577px – 1024px) --- */
+@media (max-width: 1024px) {
+    /* Scrollable tab strip instead of wrapping */
+    .tab-headers {
+        outline: none; /* Placeholder to avoid empty rule warning */
+    }
+
+    .tab-header {
+        padding: 10px 14px;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+
+    .tab-content {
+        outline: none; /* Placeholder to avoid empty rule warning */
+    }
+
+    /* Side tabs: narrow sidebar on tablet */
+    .widget-dynamic-tab.tab-position-left .tab-headers,
+    .widget-dynamic-tab.tab-position-right .tab-headers {
+        min-width: 120px;
+        max-width: 160px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .widget-dynamic-tab.tab-position-left .tab-header,
+    .widget-dynamic-tab.tab-position-right .tab-header {
+        white-space: normal;
+        word-break: break-word;
+        font-size: 12px;
+        padding: 10px 12px;
+    }
+
+    /* Pills: tighter spacing */
+    .widget-dynamic-tab.tab-style-pills .tab-header {
+        padding: 7px 14px;
+        font-size: 12px;
+    }
+
+    .widget-dynamic-tab.tab-style-pills .tab-headers {
+        gap: 4px;
+        padding: 4px;
+    }
+
+    /* Close button: slightly smaller */
+    .tab-close-btn {
+        width: 16px;
+        height: 16px;
+        font-size: 14px;
+        margin-left: 6px;
+    }
+
+    .tab-content-empty {
+        padding: 28px 16px;
+    }
+
+    .empty-state {
+        padding: 28px 16px;
+    }
+
+    .tab-loading {
+        padding: 28px;
+    }
+}
+
+/* --- Mobile (≤ 576px) --- */
+@media (max-width: 576px) {
+    /* Force all layouts to vertical stack */
+    .widget-dynamic-tab.tab-position-left,
+    .widget-dynamic-tab.tab-position-right {
+        flex-direction: column;
+    }
+
+    /* Reset side-tab headers to horizontal strip */
+    .widget-dynamic-tab.tab-position-left .tab-headers,
+    .widget-dynamic-tab.tab-position-right .tab-headers {
+        flex-direction: row;
+        min-width: unset;
+        max-width: unset;
+        border-right: none;
+        border-left: none;
+        border-bottom: 1px solid #ddd;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .widget-dynamic-tab.tab-position-left .tab-header,
+    .widget-dynamic-tab.tab-position-right .tab-header {
+        border-right: none;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    .widget-dynamic-tab.tab-position-left .tab-header.active,
+    .widget-dynamic-tab.tab-position-right .tab-header.active {
+        border-bottom-color: #264AE5;
+        border-right-color: transparent;
+        border-left-color: transparent;
+    }
+
+    /* Underline + side positions: reset to bottom indicators */
+    .widget-dynamic-tab.tab-style-underline.tab-position-left .tab-headers,
+    .widget-dynamic-tab.tab-style-underline.tab-position-right .tab-headers {
+        border-right: none;
+        border-left: none;
+        border-bottom: 2px solid #eee;
+    }
+
+    .widget-dynamic-tab.tab-style-underline.tab-position-left .tab-header,
+    .widget-dynamic-tab.tab-style-underline.tab-position-right .tab-header {
+        border-right: none;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        margin-right: 0;
+        margin-left: 0;
+        margin-bottom: -2px;
+    }
+
+    .widget-dynamic-tab.tab-style-underline.tab-position-left .tab-header.active,
+    .widget-dynamic-tab.tab-style-underline.tab-position-right .tab-header.active {
+        border-bottom-color: #264AE5;
+        border-right-color: transparent;
+        border-left-color: transparent;
+    }
+
+    /* Pills + side positions: reset to horizontal row */
+    .widget-dynamic-tab.tab-style-pills.tab-position-left .tab-headers,
+    .widget-dynamic-tab.tab-style-pills.tab-position-right .tab-headers {
+        flex-direction: row;
+        border-right: none;
+        border-left: none;
+    }
+
+    .widget-dynamic-tab.tab-style-pills.tab-position-left .tab-header,
+    .widget-dynamic-tab.tab-style-pills.tab-position-right .tab-header {
+        border: 1px solid #e0e0e0;
+    }
+
+    /* Touch-friendly tab sizing — min 44px tap target (WCAG) */
+    .tab-header {
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+
+    /* Scrollable horizontal strip */
+    .tab-headers {
+        flex-wrap: nowrap;
+        /* Scrolling logic is now global */
+    }
+
+    /* Icons: slightly smaller */
+    .tab-icon {
+        font-size: 12px;
+        margin-right: 4px;
+    }
+
+    /* Close button: ensure tappable */
+    .tab-close-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 16px;
+        margin-left: 4px;
+    }
+
+    /* Content: padding controlled via widget properties */
+    .tab-content {
+        outline: none; /* Placeholder to avoid empty rule warning */
+    }
+
+    .tab-content-container {
+        min-height: 150px;
+    }
+
+    .tab-panel {
+        min-height: 150px;
+    }
+
+    .tab-content-empty {
+        padding: 20px 12px;
+        font-size: 13px;
+    }
+
+    .empty-state {
+        padding: 24px 12px;
+        font-size: 13px;
+    }
+
+    .tab-loading {
+        padding: 24px;
+        font-size: 13px;
+    }
+
+    .loading-spinner {
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+    }
+
+    /* Pills: compact on mobile */
+    .widget-dynamic-tab.tab-style-pills .tab-headers {
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .widget-dynamic-tab.tab-style-pills .tab-header {
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    /* Loaded indicator: reposition for smaller tabs */
+    .tab-loaded-indicator {
+        top: 3px;
+        right: 3px;
+        width: 5px;
+        height: 5px;
+    }
+}
+
+/* --- Very small screens (≤ 380px) — e.g. iPhone SE, small Android --- */
+@media (max-width: 380px) {
+    .tab-header {
+        padding: 8px 8px;
+        font-size: 12px;
+        min-height: 40px;
+    }
+
+    .tab-name {
+        max-width: 90px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: inline-block;
+    }
+
+    .tab-icon {
+        font-size: 11px;
+        margin-right: 3px;
+    }
+
+    .tab-close-btn {
+        width: 20px;
+        height: 20px;
+        font-size: 14px;
+        margin-left: 2px;
+    }
+
+    .tab-content {
+        outline: none; /* Placeholder to avoid empty rule warning */
+    }
+
+    .tab-content-empty {
+        padding: 16px 8px;
+        font-size: 12px;
+    }
+
+    .empty-state {
+        padding: 16px 8px;
+        font-size: 12px;
+    }
+
+    .tab-loading {
+        padding: 16px;
+        font-size: 12px;
+    }
+
+    .widget-dynamic-tab.tab-style-pills .tab-header {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ===== Tab Badges ===== */
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25em 0.6em;
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 10rem;
+    margin: 0 6px;
+    transition: all 0.2s ease;
+}
+
+/* Badge Variations */
+.tab-badge.badge-primary { background-color: #007bff; color: white; }
+.tab-badge.badge-secondary { background-color: #6c757d; color: white; }
+.tab-badge.badge-success { background-color: #28a745; color: white; }
+.tab-badge.badge-danger { background-color: #dc3545; color: white; }
+.tab-badge.badge-warning { background-color: #ffc107; color: #212529; }
+.tab-badge.badge-info { background-color: #17a2b8; color: white; }
+.tab-badge.badge-light { background-color: #f8f9fa; color: #212529; border: 1px solid #ddd; }
+.tab-badge.badge-dark { background-color: #343a40; color: white; }
+
+/* Position adjustments */
+.tab-badge:first-child { margin-left: 0; margin-right: 8px; }
+.tab-badge:last-child { margin-right: 0; margin-left: 8px; }
+
+/* Hover effects for badges in pills */
+.tab-header:hover .tab-badge {
+    filter: brightness(1.1);
+}
+
+
+/* ===== Tab Style: Boxed ===== */
+.widget-dynamic-tab.tab-style-boxed .tab-headers {
+    border-bottom: 1px solid #ddd;
+    background-color: #f1f1f1;
+    padding: 0;
+}
+.widget-dynamic-tab.tab-style-boxed .tab-header {
+    border: 1px solid transparent;
+    border-bottom: none;
+    margin: 0 2px;
+    border-radius: 4px 4px 0 0;
+    background-color: transparent;
+}
+.widget-dynamic-tab.tab-style-boxed .tab-header.active {
+    background-color: white;
+    border-color: #ddd;
+    border-bottom: 1px solid white;
+    margin-bottom: -1px;
+    z-index: 2;
+    color: #264AE5;
+}
+
+/* ===== Tab Style: Minimal ===== */
+.widget-dynamic-tab.tab-style-minimal .tab-headers {
+    background-color: transparent;
+    border-bottom: 1px solid #eee;
+}
+.widget-dynamic-tab.tab-style-minimal .tab-header {
+    border: none;
+    padding: 10px 15px;
+    opacity: 0.6;
+}
+.widget-dynamic-tab.tab-style-minimal .tab-header.active {
+    opacity: 1;
+    color: #333;
+    font-weight: 700;
+}
+.widget-dynamic-tab.tab-style-minimal .tab-header.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    right: 20%;
+    height: 3px;
+    background-color: #264AE5;
+    border-radius: 3px;
+}
+
+/* ===== Tab Style: Material ===== */
+.widget-dynamic-tab.tab-style-material .tab-headers {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-bottom: none;
+}
+.widget-dynamic-tab.tab-style-material .tab-header {
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 14px 20px;
+    color: #555;
+}
+.widget-dynamic-tab.tab-style-material .tab-header.active {
+    color: #264AE5;
+    border-bottom: 2px solid #264AE5;
+}
+
+/* ===== Tab Style: Glass ===== */
+.widget-dynamic-tab.tab-style-glass .tab-headers {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    margin: 10px;
+    padding: 5px;
+    display: inline-flex;
+    align-self: center; /* Center the glass strip */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.widget-dynamic-tab.tab-style-glass .tab-header {
+    border-radius: 8px;
+    border: none;
+    margin: 0 2px;
+    color: #444;
+}
+.widget-dynamic-tab.tab-style-glass .tab-header.active {
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    color: #000;
+}
+
+
+/* ===== Tab Style: Segmented ===== */
+.widget-dynamic-tab.tab-style-segmented .tab-headers {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    padding: 2px;
+    margin: 8px;
+    border: none;
+    display: inline-flex;
+    align-self: center;
+}
+.widget-dynamic-tab.tab-style-segmented .tab-header {
+    border-radius: 6px;
+    border: none;
+    padding: 6px 16px;
+    font-weight: 500;
+    flex: 1;
+    text-align: center;
+    color: #666;
+}
+.widget-dynamic-tab.tab-style-segmented .tab-header.active {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    color: #000;
+}
+
+/* ===== Tab Style: Floating ===== */
+.widget-dynamic-tab.tab-style-floating .tab-headers {
+    background-color: transparent;
+    border-bottom: none;
+    gap: 12px;
+    padding: 10px;
+    overflow-x: auto;
+}
+.widget-dynamic-tab.tab-style-floating .tab-header {
+    background-color: white;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    padding: 10px 20px;
+}
+.widget-dynamic-tab.tab-style-floating .tab-header.active {
+    background-color: #264AE5;
+    color: white;
+    border-color: #264AE5;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(38, 74, 229, 0.2);
+}
+
+/* ===== Tab Style: Bottom Nav ===== */
+.widget-dynamic-tab.tab-style-bottom_nav .tab-headers {
+    background-color: white;
+    border-top: 1px solid #eee;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+.widget-dynamic-tab.tab-style-bottom_nav .tab-header {
+    flex-direction: column;
+    padding: 8px 0;
+    flex: 1;
+    font-size: 11px;
+    gap: 4px;
+    border: none;
+}
+.widget-dynamic-tab.tab-style-bottom_nav .tab-header .tab-icon {
+    margin: 0;
+    font-size: 20px;
+}
+.widget-dynamic-tab.tab-style-bottom_nav .tab-header.active {
+    color: #264AE5;
+}
+
+
+/* ===== Tab Style: Modern Navbar ===== */
+.widget-dynamic-tab.tab-style-modern_navbar .tab-headers {
+    background-color: #0b0b1a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0 10px;
+}
+.widget-dynamic-tab.tab-style-modern_navbar .tab-header {
+    flex-direction: column;
+    padding: 15px 20px;
+    gap: 6px;
+    border: none;
+    background: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    opacity: 0.5;
+}
+.widget-dynamic-tab.tab-style-modern_navbar .tab-header .tab-icon {
+    margin: 0;
+    font-size: 22px;
+    color: #a0a0ff;
+}
+.widget-dynamic-tab.tab-style-modern_navbar .tab-header .tab-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #a0a0ff;
+}
+.widget-dynamic-tab.tab-style-modern_navbar .tab-header.active {
+    opacity: 1;
+}
+.widget-dynamic-tab.tab-style-modern_navbar .tab-header.active .tab-icon,
+.widget-dynamic-tab.tab-style-modern_navbar .tab-header.active .tab-name {
+    color: #c084fc;
+    text-shadow: 0 0 15px rgba(192, 132, 252, 0.4);
+}
+.widget-dynamic-tab.tab-style-modern_navbar .tab-header.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 4px;
+    background: linear-gradient(90deg, #c084fc, #6366f1);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 2px 10px rgba(192, 132, 252, 0.5);
+}
+
+/* ===== Tab Style: Capsule ===== */
+.widget-dynamic-tab.tab-style-capsule .tab-headers {
+    background-color: #0b0b1a;
+    border-radius: 50px;
+    margin: 15px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-self: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.widget-dynamic-tab.tab-style-capsule .tab-header {
+    flex-direction: column;
+    padding: 10px 25px;
+    gap: 4px;
+    border: none;
+    border-radius: 40px;
+    background: none;
+    transition: all 0.3s ease;
+    min-width: 90px;
+}
+.widget-dynamic-tab.tab-style-capsule .tab-header .tab-icon {
+    margin: 0;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.5);
+}
+.widget-dynamic-tab.tab-style-capsule .tab-header .tab-name {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5);
+}
+.widget-dynamic-tab.tab-style-capsule .tab-header.active {
+    background-color: rgba(192, 132, 252, 0.15);
+}
+.widget-dynamic-tab.tab-style-capsule .tab-header.active .tab-icon {
+    color: #c084fc;
+}
+.widget-dynamic-tab.tab-style-capsule .tab-header.active .tab-name {
+    color: #c084fc;
+}
+

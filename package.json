@@ -1,0 +1,45 @@
+{
+  "name": "ultimate-tab-pro",
+  "widgetName": "UltimateTabPro",
+  "version": "1.3.0",
+  "description": "The definitive, high-performance tab container for Mendix.",
+  "copyright": "© Mendix Technology BV 2022. All rights reserved.",
+  "author": "Deepak",
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "Apache-2.0",
+  "config": {
+    "projectPath": "../../",
+    "mendixHost": "http://localhost:8080",
+    "developmentPort": 3000
+  },
+  "packagePath": "deera",
+  "scripts": {
+    "start": "set MPKOUTPUT=UltimateTabPro.mpk&& pluggable-widgets-tools start:server",
+    "dev": "set MPKOUTPUT=UltimateTabPro.mpk&& pluggable-widgets-tools start:web",
+    "build": "set MPKOUTPUT=UltimateTabPro.mpk&& pluggable-widgets-tools build:web",
+    "lint": "pluggable-widgets-tools lint",
+    "lint:fix": "pluggable-widgets-tools lint:fix",
+    "prerelease": "npm run lint",
+    "release": "pluggable-widgets-tools release:web",
+    "release:final": "npm run lint:fix && npx pluggable-widgets-tools release:web && copy /y dist\\1.3.0\\deera.UltimateTabPro.mpk ..\\UltimateTabPro.mpk"
+  },
+  "devDependencies": {
+    "@mendix/pluggable-widgets-tools": "^10.15.0",
+    "@types/big.js": "^6.0.2"
+  },
+  "dependencies": {
+    "classnames": "^2.2.6"
+  },
+  "resolutions": {
+    "react": "^18.2.0",
+    "@types/react": "^18.2.0",
+    "react-native": "0.72.7"
+  },
+  "overrides": {
+    "react": "^18.2.0",
+    "@types/react": "^18.2.0",
+    "react-native": "0.72.7"
+  }
+}

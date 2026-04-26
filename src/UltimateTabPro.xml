@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="deera.ultimatetabpro.UltimateTabPro" pluginWidget="true" needsEntityContext="true" offlineCapable="true"
+        supportedPlatform="Web"
+        xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+    <name>Ultimate Tab Pro</name>
+    <description>The definitive, high-performance tab container for Mendix. Supports dynamic data, lazy loading, tab closing, and 12+ modern UI styles.</description>
+    <icon/>
+    <properties>
+        <!-- Configuration -->
+        <propertyGroup caption="Configuration">
+            <propertyGroup caption="Source">
+                <property key="tabType" type="enumeration" defaultValue="static">
+                    <caption>Tab Type</caption>
+                    <description>Choose between static or dynamic tabs</description>
+                    <enumerationValues>
+                        <enumerationValue key="static">Static Tabs</enumerationValue>
+                        <enumerationValue key="dynamic">Dynamic Tabs</enumerationValue>
+                    </enumerationValues>
+                </property>
+            </propertyGroup>
+
+            <propertyGroup caption="Behavior">
+                <property key="loadingStrategy" type="enumeration" defaultValue="lazy">
+                    <caption>Strategy</caption>
+                    <description>Choose how tab content should be loaded</description>
+                    <enumerationValues>
+                        <enumerationValue key="lazy">Lazy Loading</enumerationValue>
+                        <enumerationValue key="eager">Eager Loading</enumerationValue>
+                    </enumerationValues>
+                </property>
+
+                <property key="defaultActiveTab" type="expression" defaultValue="0">
+                    <caption>Default Tab</caption>
+                    <description>Index of the active tab (0-based).</description>
+                    <returnType type="Integer"/>
+                </property>
+
+                <property key="preloadAdjacentTabs" type="boolean" defaultValue="false">
+                    <caption>Preload Adjacent</caption>
+                    <description>Preload content of tabs adjacent to active tab (lazy only)</description>
+                </property>
+                
+                <property key="maxCachedTabs" type="integer" defaultValue="10">
+                    <caption>Cache Size</caption>
+                    <description>Maximum number of tab contents to keep in memory (lazy only)</description>
+                </property>
+            </propertyGroup>
+
+            <propertyGroup caption="Static Source">
+                <property key="staticTabs" type="object" isList="true">
+                    <caption>Tabs</caption>
+                    <description>Configure static tab properties</description>
+                    <properties>
+                        <propertyGroup caption="Tab Settings">
+                            <property key="tabName" type="textTemplate">
+                                <caption>Name</caption>
+                                <description>Name to display in the tab header</description>
+                            </property>
+                            
+                            <property key="tabVisibility" type="expression" defaultValue="true">
+                                <caption>Visibility</caption>
+                                <description>Expression to determine tab visibility</description>
+                                <returnType type="Boolean"/>
+                            </property>
+                            
+                            <property key="tabEnabled" type="expression" defaultValue="true">
+                                <caption>Enabled</caption>
+                                <description>Expression to determine if tab is clickable</description>
+                                <returnType type="Boolean"/>
+                            </property>
+                            
+                            <property key="tabContent" type="widgets">
+                                <caption>Content</caption>
+                                <description>Widgets to place inside this tab</description>
+                            </property>
+                            
+                            <property key="tabId" type="string" required="false">
+                                <caption>ID</caption>
+                                <description>Unique identifier for this tab (optional)</description>
+                            </property>
+                            
+                            <property key="tabIcon" type="string" required="false">
+                                <caption>Icon</caption>
+                                <description>CSS class for tab icon</description>
+                            </property>
+                            
+                            <property key="tabBadge" type="expression" required="false">
+                                <caption>Badge</caption>
+                                <description>Expression for badge text</description>
+                                <returnType type="String"/>
+                            </property>
+                        </propertyGroup>
+                    </properties>
+                </property>
+            </propertyGroup>
+
+            <propertyGroup caption="Dynamic Source">
+                <property key="dynamicTabsSource" type="datasource" isList="true">
+                    <caption>Data Source</caption>
+                    <description>Data source for dynamic tab generation</description>
+                </property>
+                
+                <property key="tabNameAttribute" type="attribute" dataSource="dynamicTabsSource">
+                    <caption>Name Attribute</caption>
+                    <description>Attribute containing the tab name</description>
+                    <attributeTypes>
+                        <attributeType name="String"/>
+                    </attributeTypes>
+                </property>
+                
+                <property key="tabVisibilityAttribute" type="attribute" dataSource="dynamicTabsSource">
+                    <caption>Visibility Attribute</caption>
+                    <description>Boolean attribute for tab visibility</description>
+                    <attributeTypes>
+                        <attributeType name="Boolean"/>
+                    </attributeTypes>
+                </property>
+                
+                <property key="tabIdAttribute" type="attribute" dataSource="dynamicTabsSource">
+                    <caption>ID Attribute</caption>
+                    <description>Attribute containing unique tab identifier</description>
+                    <attributeTypes>
+                        <attributeType name="String"/>
+                    </attributeTypes>
+                </property>
+                
+                <property key="tabEnabledAttribute" type="attribute" dataSource="dynamicTabsSource" required="false">
+                    <caption>Enabled Attribute</caption>
+                    <description>Boolean attribute for if tab is clickable</description>
+                    <attributeTypes>
+                        <attributeType name="Boolean"/>
+                    </attributeTypes>
+                </property>
+                
+                <property key="tabIconAttribute" type="attribute" dataSource="dynamicTabsSource" required="false">
+                    <caption>Icon Attribute</caption>
+                    <description>Attribute containing CSS class for tab icon</description>
+                    <attributeTypes>
+                        <attributeType name="String"/>
+                    </attributeTypes>
+                </property>
+
+                <property key="tabBadgeAttribute" type="attribute" dataSource="dynamicTabsSource" required="false">
+                    <caption>Badge Attribute</caption>
+                    <description>Attribute containing the badge text</description>
+                    <attributeTypes>
+                        <attributeType name="String"/>
+                        <attributeType name="Integer"/>
+                    </attributeTypes>
+                </property>
+
+                <property key="tabSortAttribute" type="attribute" dataSource="dynamicTabsSource" required="false">
+                    <caption>Sort Attribute</caption>
+                    <description>Attribute (Integer/Long) to sort dynamic tabs by.</description>
+                    <attributeTypes>
+                        <attributeType name="Integer"/>
+                        <attributeType name="Long"/>
+                    </attributeTypes>
+                </property>
+                
+                <property key="dynamicTabContent" type="widgets" dataSource="dynamicTabsSource">
+                    <caption>Content Template</caption>
+                    <description>Template content for each dynamic tab.</description>
+                </property>
+            </propertyGroup>
+        </propertyGroup>
+
+        <!-- Events -->
+        <propertyGroup caption="Events">
+            <propertyGroup caption="Actions">
+                <property key="onTabChange" type="action">
+                    <caption>On Change</caption>
+                    <description>Action to execute when active tab changes</description>
+                </property>
+                
+                <property key="beforeTabChange" type="action" required="false">
+                    <caption>Before Change</caption>
+                    <description>Action to execute immediately when a tab is clicked.</description>
+                </property>
+
+                <property key="tabChangeAllowedExpression" type="expression" required="false" defaultValue="true">
+                    <caption>Allow Switch</caption>
+                    <description>Expression to allow/block tab change.</description>
+                    <returnType type="Boolean"/>
+                </property>
+            </propertyGroup>
+
+            <propertyGroup caption="Closing">
+                <property key="enableTabClosing" type="boolean" defaultValue="false">
+                    <caption>Allow Close</caption>
+                    <description>Allow users to close tabs with X button</description>
+                </property>
+
+                <property key="onTabClose" type="action" required="false">
+                    <caption>On Close (Static)</caption>
+                    <description>Action to execute when a static tab is closed.</description>
+                </property>
+
+                <property key="onDynamicTabClose" type="action" dataSource="dynamicTabsSource" required="false">
+                    <caption>On Close (Dynamic)</caption>
+                    <description>Action to execute when a dynamic tab is closed.</description>
+                </property>
+            </propertyGroup>
+        </propertyGroup>
+
+        <!-- Appearance -->
+        <propertyGroup caption="Appearance">
+            <propertyGroup caption="Styling">
+                <property key="tabPosition" type="enumeration" defaultValue="top">
+                    <caption>Position</caption>
+                    <description>Position of tab headers</description>
+                    <enumerationValues>
+                        <enumerationValue key="top">Top</enumerationValue>
+                        <enumerationValue key="bottom">Bottom</enumerationValue>
+                        <enumerationValue key="left">Left</enumerationValue>
+                        <enumerationValue key="right">Right</enumerationValue>
+                    </enumerationValues>
+                </property>
+                
+                <property key="tabStyle" type="enumeration" defaultValue="default">
+                    <caption>Style</caption>
+                    <description>Visual style of the tabs</description>
+                    <enumerationValues>
+                        <enumerationValue key="default">Default</enumerationValue>
+                        <enumerationValue key="pills">Pills</enumerationValue>
+                        <enumerationValue key="underline">Underline</enumerationValue>
+                        <enumerationValue key="boxed">Boxed</enumerationValue>
+                        <enumerationValue key="minimal">Minimal</enumerationValue>
+                        <enumerationValue key="material">Material</enumerationValue>
+                        <enumerationValue key="glass">Glass</enumerationValue>
+                        <enumerationValue key="segmented">Segmented</enumerationValue>
+                        <enumerationValue key="floating">Floating</enumerationValue>
+                        <enumerationValue key="bottom_nav">Bottom Nav</enumerationValue>
+                        <enumerationValue key="modern_navbar">Modern Navbar</enumerationValue>
+                        <enumerationValue key="capsule">Capsule</enumerationValue>
+                    </enumerationValues>
+                </property>
+
+                <property key="headerScrollMode" type="enumeration" defaultValue="scrollbar">
+                    <caption>Scroll Mode</caption>
+                    <description>How to handle many tab headers</description>
+                    <enumerationValues>
+                        <enumerationValue key="none">None</enumerationValue>
+                        <enumerationValue key="scrollbar">Scrollbar</enumerationValue>
+                        <enumerationValue key="buttons">Navigation Buttons</enumerationValue>
+                    </enumerationValues>
+                </property>
+
+                <property key="showLoadedIndicator" type="boolean" defaultValue="false">
+                    <caption>Loaded Indicator</caption>
+                    <description>Show dot indicator for loaded tabs (lazy only)</description>
+                </property>
+            </propertyGroup>
+
+            <propertyGroup caption="Icons &amp; Badges">
+                <property key="showTabIcons" type="boolean" defaultValue="false">
+                    <caption>Show Icons</caption>
+                    <description>Enable icons in tab headers</description>
+                </property>
+
+                <property key="iconPosition" type="enumeration" defaultValue="left">
+                    <caption>Icon Side</caption>
+                    <description>Side of the icon relative to name</description>
+                    <enumerationValues>
+                        <enumerationValue key="left">Left</enumerationValue>
+                        <enumerationValue key="right">Right</enumerationValue>
+                    </enumerationValues>
+                </property>
+
+                <property key="badgePosition" type="enumeration" defaultValue="right">
+                    <caption>Badge Side</caption>
+                    <description>Side of the badge relative to name</description>
+                    <enumerationValues>
+                        <enumerationValue key="left">Left</enumerationValue>
+                        <enumerationValue key="right">Right</enumerationValue>
+                    </enumerationValues>
+                </property>
+
+                <property key="badgeVariation" type="enumeration" defaultValue="primary">
+                    <caption>Variation</caption>
+                    <description>Visual style of the badge</description>
+                    <enumerationValues>
+                        <enumerationValue key="primary">Primary</enumerationValue>
+                        <enumerationValue key="secondary">Secondary</enumerationValue>
+                        <enumerationValue key="success">Success</enumerationValue>
+                        <enumerationValue key="danger">Danger</enumerationValue>
+                        <enumerationValue key="warning">Warning</enumerationValue>
+                        <enumerationValue key="info">Info</enumerationValue>
+                        <enumerationValue key="light">Light</enumerationValue>
+                        <enumerationValue key="dark">Dark</enumerationValue>
+                    </enumerationValues>
+                </property>
+
+                <property key="showChangingSpinner" type="boolean" defaultValue="false">
+                    <caption>Loading Spinner</caption>
+                    <description>Show spinner during tab change action.</description>
+                </property>
+            </propertyGroup>
+
+            <propertyGroup caption="Spacing">
+                <property key="contentPaddingTop" type="integer" defaultValue="0">
+                    <caption>Top</caption>
+                    <description>Top padding (pixels)</description>
+                </property>
+
+                <property key="contentPaddingRight" type="integer" defaultValue="0">
+                    <caption>Right</caption>
+                    <description>Right padding (pixels)</description>
+                </property>
+
+                <property key="contentPaddingBottom" type="integer" defaultValue="0">
+                    <caption>Bottom</caption>
+                    <description>Bottom padding (pixels)</description>
+                </property>
+
+                <property key="contentPaddingLeft" type="integer" defaultValue="0">
+                    <caption>Left</caption>
+                    <description>Left padding (pixels)</description>
+                </property>
+            </propertyGroup>
+        </propertyGroup>
+
+        <!-- Common -->
+        <propertyGroup caption="Common">
+            <systemProperty key="Name"/>
+            <systemProperty key="TabIndex"/>
+            <systemProperty key="Visibility"/>
+        </propertyGroup>
+    </properties>
+</widget>
